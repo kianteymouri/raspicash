@@ -54,16 +54,18 @@ def capture_and_compare(channel):
     rawCapture.truncate(0)
 
     # Load library images (adjust paths as needed)
-    reference_images = {
-        "One Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/1f.jpg"), cv2.IMREAD_GRAYSCALE),
-        "One Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/1b.jpg"), cv2.IMREAD_GRAYSCALE),
-        "Five Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/5f.jpg"), cv2.IMREAD_GRAYSCALE),
-        "Five Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/5b.jpg"), cv2.IMREAD_GRAYSCALE),
-        "Ten Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/10f.jpg"), cv2.IMREAD_GRAYSCALE),
-        "Ten Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/10b.jpg"), cv2.IMREAD_GRAYSCALE),
-        "Twenty Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/20f.jpg"), cv2.IMREAD_GRAYSCALE),
-        "Twenty Dollar bill": cv2.imread(os.path.expanduser("~/Desktop/myfiles/20b.jpg"), cv2.IMREAD_GRAYSCALE),
-    }
+    # A list, not a dict: the front and back of a bill share a label, and a dict
+    # would keep only the last image stored under each label.
+    reference_images = [
+        ("One Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/1f.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("One Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/1b.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("Five Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/5f.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("Five Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/5b.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("Ten Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/10f.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("Ten Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/10b.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("Twenty Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/20f.jpg"), cv2.IMREAD_GRAYSCALE)),
+        ("Twenty Dollar bill", cv2.imread(os.path.expanduser("~/Desktop/myfiles/20b.jpg"), cv2.IMREAD_GRAYSCALE)),
+    ]
 
     # Initialize AKAZE detector and BFMatcher
     akaze = cv2.AKAZE_create()
@@ -76,7 +78,7 @@ def capture_and_compare(channel):
     max_good_matches = 0
 
     # Compare with each reference image
-    for label, ref_image in reference_images.items():
+    for label, ref_image in reference_images:
         kp2, des2 = akaze.detectAndCompute(ref_image, None)
         
         # Match descriptors
